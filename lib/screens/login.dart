@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:oauth2_client/access_token_response.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 

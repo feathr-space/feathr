@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The [FeathrActionButton] widget renders a button, to be used as a
 /// primary button whenever an action is expected from the user.

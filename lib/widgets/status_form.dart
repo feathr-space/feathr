@@ -1,6 +1,6 @@
 import 'package:feathr/services/api.dart';
 import 'package:feathr/utils/messages.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:feathr/data/status.dart';
 import 'package:feathr/widgets/buttons.dart';
@@ -114,7 +114,7 @@ class StatusFormState extends State<StatusForm> {
                 : null,
           ),
           DropdownButtonFormField<StatusVisibility>(
-            value: selectedVisibility,
+            initialValue: selectedVisibility,
             decoration: const InputDecoration(helperText: 'Visibility'),
             items: const [
               DropdownMenuItem(

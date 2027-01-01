@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The [TitleWidget] widget renders a given string with titling format,
 /// ideally to be used where the `feathr` app name needs to be displayed.

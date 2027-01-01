@@ -3,7 +3,7 @@ import 'package:feathr/services/api.dart';
 import 'package:flutter_feather_icons/flutter_feather_icons.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:feathr/widgets/status_card.dart';
 
 import '../utils.dart';

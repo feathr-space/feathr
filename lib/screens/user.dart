@@ -1,7 +1,7 @@
 import 'package:feathr/services/api.dart';
 import 'package:feathr/widgets/drawer.dart';
 import 'package:feathr/widgets/timeline.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:feathr/data/account.dart';
 import 'package:flutter_feather_icons/flutter_feather_icons.dart';
