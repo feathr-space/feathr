@@ -3,7 +3,6 @@ import 'package:feathr/services/api.dart';
 import 'package:feathr/widgets/status_form.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:flutter_feather_icons/flutter_feather_icons.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -180,7 +179,7 @@ class _StatusCardState extends State<StatusCard> {
                   IconButton(
                     onPressed: onReplyPress,
                     tooltip: "Reply",
-                    icon: const Icon(FeatherIcons.messageCircle),
+                    icon: const Icon(Icons.chat_bubble_outline),
                     color: null,
                   ),
                   Text("${status.repliesCount}"),
@@ -192,7 +191,7 @@ class _StatusCardState extends State<StatusCard> {
                   IconButton(
                     onPressed: onBoostPress,
                     tooltip: "Boost",
-                    icon: const Icon(FeatherIcons.repeat),
+                    icon: const Icon(Icons.repeat),
                     color: status.reblogged ? Colors.green : null,
                   ),
                   Text("${status.reblogsCount}"),
@@ -204,7 +203,7 @@ class _StatusCardState extends State<StatusCard> {
                   IconButton(
                     onPressed: onFavoritePress,
                     tooltip: "Favorite",
-                    icon: const Icon(FeatherIcons.star),
+                    icon: const Icon(Icons.star_border),
                     color: status.favorited ? Colors.orange : null,
                   ),
                   Text("${status.favouritesCount}"),
@@ -213,7 +212,7 @@ class _StatusCardState extends State<StatusCard> {
               IconButton(
                 onPressed: onBookmarkPress,
                 tooltip: "Bookmark",
-                icon: const Icon(FeatherIcons.bookmark),
+                icon: const Icon(Icons.bookmark_border),
                 color: status.bookmarked ? Colors.blue : null,
               ),
             ],

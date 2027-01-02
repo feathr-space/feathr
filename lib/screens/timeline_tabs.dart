@@ -1,7 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:flutter_feather_icons/flutter_feather_icons.dart';
-
 import 'package:feathr/data/account.dart';
 import 'package:feathr/services/api.dart';
 import 'package:feathr/utils/messages.dart';
@@ -104,26 +102,17 @@ class _TimelineTabsState extends State<TimelineTabs> {
       Timeline(
         apiService: widget.apiService,
         timelineType: TimelineType.home,
-        tabIcon: const Tab(
-          icon: Icon(FeatherIcons.home, size: 14),
-          text: "Home",
-        ),
+        tabIcon: const Tab(icon: Icon(Icons.home, size: 14), text: "Home"),
       ),
       Timeline(
         apiService: widget.apiService,
         timelineType: TimelineType.local,
-        tabIcon: const Tab(
-          icon: Icon(FeatherIcons.monitor, size: 16),
-          text: "Local",
-        ),
+        tabIcon: const Tab(icon: Icon(Icons.monitor, size: 16), text: "Local"),
       ),
       Timeline(
         apiService: widget.apiService,
         timelineType: TimelineType.fedi,
-        tabIcon: const Tab(
-          icon: Icon(FeatherIcons.globe, size: 16),
-          text: "Fedi",
-        ),
+        tabIcon: const Tab(icon: Icon(Icons.public, size: 16), text: "Fedi"),
       ),
     ];
 

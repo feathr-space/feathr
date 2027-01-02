@@ -4,7 +4,6 @@ import 'package:feathr/widgets/timeline.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:feathr/data/account.dart';
-import 'package:flutter_feather_icons/flutter_feather_icons.dart';
 
 class UserScreenArguments {
   final Account account;
@@ -47,7 +46,7 @@ class UserState extends State<User> {
               apiService: widget.apiService,
               timelineType: TimelineType.user,
               tabIcon: const Tab(
-                icon: Icon(FeatherIcons.user, size: 16),
+                icon: Icon(Icons.person, size: 16),
                 text: "User",
               ),
               accountId: widget.account.id,

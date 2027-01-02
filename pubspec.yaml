@@ -35,7 +35,6 @@ dependencies:
   cupertino_icons: ^1.0.8
 
   # Icon collections and helpers
-  flutter_feather_icons: ^2.0.0+1
   flutter_launcher_icons: ^0.14.3
 
   # Helper to display build information and version within the app

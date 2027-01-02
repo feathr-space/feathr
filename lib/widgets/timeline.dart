@@ -56,6 +56,11 @@ class TimelineState extends State<Timeline> {
 
   /// If called, requests a new page of statuses from the Mastodon API.
   Future<List<Status>> _fetchPage(String? lastStatusId) async {
+    if (widget.apiService.instanceUrl == null ||
+        widget.apiService.helper == null) {
+      return [];
+    }
+
     try {
       return await widget.apiService.getStatusList(
         widget.timelineType,

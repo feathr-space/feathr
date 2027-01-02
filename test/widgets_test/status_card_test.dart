@@ -1,6 +1,5 @@
 import 'package:feathr/data/status.dart';
 import 'package:feathr/services/api.dart';
-import 'package:flutter_feather_icons/flutter_feather_icons.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -41,13 +40,10 @@ void main() {
     expect(find.text('🌍username'), findsOneWidget);
     expect(find.text('This is a toot!'), findsOneWidget);
     expect(
-      find.widgetWithIcon(IconButton, FeatherIcons.bookmark),
+      find.widgetWithIcon(IconButton, Icons.bookmark_border),
       findsOneWidget,
     );
-    expect(find.widgetWithIcon(IconButton, FeatherIcons.star), findsOneWidget);
-    expect(
-      find.widgetWithIcon(IconButton, FeatherIcons.repeat),
-      findsOneWidget,
-    );
+    expect(find.widgetWithIcon(IconButton, Icons.star_border), findsOneWidget);
+    expect(find.widgetWithIcon(IconButton, Icons.repeat), findsOneWidget);
   });
 }
