@@ -41,45 +41,36 @@ class TimelineState extends State<Timeline> {
   static const _pageSize = 25;
 
   /// Controller for the paged list of posts.
-  final PagingController<String?, Status> _pagingController = PagingController(
-    firstPageKey: null,
-    invisibleItemsThreshold: 5,
-  );
+  late final PagingController<String, Status> _pagingController =
+      PagingController(
+        getNextPageKey: (state) {
+          if (state.keys.isEmpty) return "";
+          if (state.lastPageIsEmpty) return null;
 
-  @override
-  void initState() {
-    _pagingController.addPageRequestListener((pageKey) {
-      _fetchPage(pageKey);
-    });
-    super.initState();
-  }
+          final lastPage = state.pages.last;
+          if (lastPage.length < _pageSize) return null;
+          return lastPage.last.id;
+        },
+        fetchPage: (pageKey) => _fetchPage(pageKey.isEmpty ? null : pageKey),
+      );
 
   /// If called, requests a new page of statuses from the Mastodon API.
-  Future<void> _fetchPage(String? lastStatusId) async {
+  Future<List<Status>> _fetchPage(String? lastStatusId) async {
     try {
-      final List<Status> newStatuses = await widget.apiService.getStatusList(
+      return await widget.apiService.getStatusList(
         widget.timelineType,
         lastStatusId,
         _pageSize,
         accountId: widget.accountId,
       );
-
-      final isLastPage = newStatuses.length < _pageSize;
-      if (isLastPage) {
-        _pagingController.appendLastPage(newStatuses);
-      } else {
-        final nextPageKey = newStatuses.last.id;
-        _pagingController.appendPage(newStatuses, nextPageKey);
-      }
     } catch (error) {
-      _pagingController.error = error;
-
       if (mounted) {
         showSnackBar(
           context,
           "An error occurred when trying to load new statuses...",
         );
       }
+      rethrow;
     }
   }
 
@@ -88,12 +79,17 @@ class TimelineState extends State<Timeline> {
     return Center(
       child: RefreshIndicator(
         onRefresh: () => Future.sync(_pagingController.refresh),
-        child: PagedListView<String?, Status>(
-          pagingController: _pagingController,
-          builderDelegate: PagedChildBuilderDelegate<Status>(
-            itemBuilder: (context, item, index) =>
-                StatusCard(item, apiService: widget.apiService),
-          ),
+        child: PagingListener(
+          controller: _pagingController,
+          builder: (context, state, fetchNextPage) =>
+              PagedListView<String, Status>(
+                state: state,
+                fetchNextPage: fetchNextPage,
+                builderDelegate: PagedChildBuilderDelegate<Status>(
+                  itemBuilder: (context, item, index) =>
+                      StatusCard(item, apiService: widget.apiService),
+                ),
+              ),
         ),
       ),
     );

@@ -441,10 +441,10 @@ packages:
     dependency: "direct main"
     description:
       name: infinite_scroll_pagination
-      sha256: "4047eb8191e8b33573690922a9e995af64c3949dc87efc844f936b039ea279df"
+      sha256: "70a7401c2ada9d77b9f445a3706e631f73da7e5f2cab49fe351317f671a16e6e"
       url: "https://pub.dev"
     source: hosted
-    version: "4.1.0"
+    version: "6.0.0+1"
   intl:
     dependency: transitive
     description:
